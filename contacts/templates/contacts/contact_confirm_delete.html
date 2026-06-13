@@ -1,0 +1,123 @@
+{% extends 'contacts/base.html' %}
+
+{% block title %}Annulaire - Supprimer {{ contact }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .delete-container {
+        max-width: 600px;
+        margin: 4rem auto;
+        padding: 3rem;
+        text-align: center;
+    }
+
+    .delete-icon {
+        font-size: 4rem;
+        color: var(--accent-rose);
+        background: rgba(244, 63, 94, 0.15);
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem;
+        border: 1px solid rgba(244, 63, 94, 0.3);
+        animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4); }
+        100% { transform: scale(1.05); box-shadow: 0 0 15px 5px rgba(244, 63, 94, 0.2); }
+    }
+
+    .delete-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .delete-desc {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+
+    .delete-name {
+        color: var(--text-primary);
+        font-weight: 700;
+    }
+
+    .delete-actions {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 0.8rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+    }
+
+    .btn-cancel {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-primary);
+        border: 1px solid var(--glass-border);
+    }
+
+    .btn-cancel:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-confirm {
+        background: var(--accent-rose);
+        color: white;
+        box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+    }
+
+    .btn-confirm:hover {
+        transform: translateY(-2px);
+        background: var(--accent-rose-hover);
+        box-shadow: 0 6px 20px rgba(244, 63, 94, 0.5);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="glass-panel delete-container" id="panel-delete-confirm">
+    <div class="delete-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    
+    <h1 class="delete-title">Supprimer le contact</h1>
+    
+    <p class="delete-desc">
+        Êtes-vous sûr de vouloir supprimer le contact <span class="delete-name">{{ contact }}</span> ?<br>
+        Cette action est irréversible et effacera définitivement ses informations.
+    </p>
+
+    <form method="post" id="form-delete-confirm">
+        {% csrf_token %}
+        <div class="delete-actions">
+            <a href="?active={{ contact.id }}" class="btn btn-cancel" id="btn-delete-cancel">
+                Annuler
+            </a>
+            <button type="submit" class="btn btn-confirm" id="btn-delete-submit">
+                <i class="fa-solid fa-trash"></i> Confirmer la suppression
+            </button>
+        </div>
+    </form>
+</section>
+{% endblock %}
